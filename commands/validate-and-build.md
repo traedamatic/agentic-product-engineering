@@ -17,7 +17,7 @@ Apply all 8 techniques and document findings:
 | Nr. | Technique | Action |
 |-----|-----------|--------|
 | 1 | CRUD Check | For each entity: Create, Read, Update, Delete present? |
-| 2 | FURPS+ | Review non-functional requirements (see `~/.claude/templates/furps.md`) |
+| 2 | FURPS+ | Review non-functional requirements (see `~/.local/share/agentic-workflow/templates/furps.md`) |
 | 3 | Lifecycle Analysis | Think through each actor/entity from creation to deletion |
 | 4 | Edge Cases | Extreme values, empty inputs, maximum values |
 | 5 | Stakeholder Roles | Ask each actor: "What else do I need?" |
@@ -31,7 +31,7 @@ Apply all 8 techniques and document findings:
 - Missing use cases → create `docs/usecases/uc-[name].md`
 - Extend invariants → update `docs/invariants.md`
 - Update overview → `docs/usecases/overview.md`
-- FURPS+ → create `docs/furps.md` (use `~/.claude/templates/furps.md`)
+- FURPS+ → create `docs/furps.md` (use `~/.local/share/agentic-workflow/templates/furps.md`)
 
 ### 3. DB Schema + Invariant Mapping
 

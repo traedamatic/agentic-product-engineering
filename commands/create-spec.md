@@ -11,7 +11,7 @@ You work autonomously. Create a complete specification from the PRD (`docs/prd.m
 ### 1. Complete the PRD
 - Read `docs/prd.md`
 - Add missing requirements derived from the problem statement
-- Use template: `~/.claude/templates/prd.md`
+- Use template: `~/.local/share/agentic-workflow/templates/prd.md`
 
 ### 2. Identify Actors
 - Identify all people, roles, external systems
@@ -21,7 +21,7 @@ You work autonomously. Create a complete specification from the PRD (`docs/prd.m
 ### 3. Capture Use Cases
 - Identify at least one use case per requirement
 - Create overview table (Nr, Name, Actor)
-- Elaborate key use cases using template: `~/.claude/templates/usecase.md`
+- Elaborate key use cases using template: `~/.local/share/agentic-workflow/templates/usecase.md`
 - Add to `docs/prd.md`
 
 ### 4. Define Invariants

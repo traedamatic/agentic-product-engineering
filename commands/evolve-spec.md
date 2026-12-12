@@ -193,7 +193,7 @@ If the project has reached Phase 3:
 
 ### Step 4: Compile Impact Report
 
-Combine all findings into a single impact report using `~/.claude/templates/impact-report.md`.
+Combine all findings into a single impact report using `~/.local/share/agentic-workflow/templates/impact-report.md`.
 
 Classify impact level:
 - **LOW** — 1-2 documents change, no conflicts
@@ -272,7 +272,7 @@ Present to the human:
 5. Explicit question: **"Spec evolution complete. Approve updated spec?"**
 
 If implementation changes are needed, suggest:
-**"Run `/user:implement` to apply code changes for the evolved spec."**
+**"Run `/implement` to apply code changes for the evolved spec."**
 
 ## Rules
 
@@ -283,7 +283,7 @@ If implementation changes are needed, suggest:
 - Mark all changes with changelog entries for traceability
 - If impact is BREAKING: emphasize this clearly, list everything that breaks
 - Preserve all existing document formatting and conventions
-- Use existing templates from `~/.claude/templates/` for new documents
+- Use existing templates from `~/.local/share/agentic-workflow/templates/` for new documents
 - Cross-reference consistency is mandatory after every update
 - If the change touches >50% of documents, recommend re-running full Phase 1+2 instead
 - Collect open questions instead of making assumptions

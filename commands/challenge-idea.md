@@ -65,7 +65,7 @@ When enough has been discussed, create a summary:
 - [What could go wrong]
 
 ### Next Step
-Approval for Phase 1? → `/user:create-spec`
+Approval for Phase 1? → `/create-spec`
 ```
 
 Save this summary in `docs/prd.md` as a starting point.

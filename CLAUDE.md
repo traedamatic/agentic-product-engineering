@@ -2,20 +2,32 @@
 
 AI-driven product development process. Claude works autonomously through phases, human reviews at defined gates.
 
+## Install
+
+This repo is the source of truth. Run `./install.sh` once per machine (and after changes):
+- `commands/*.md` + `start-product.md` → `~/.claude/commands/`
+- `templates/` → `~/.local/share/agentic-workflow/templates/`
+- `project/` (`CLAUDE.md`, `dev-workflow.md` — copied into new projects) + `standards.md` → `~/.local/share/agentic-workflow/project/`
+- `project/dev-workflow.md` → `~/.claude/dev-workflow.md` (global default for projects without their own copy)
+
+Installed copies are overwritten on every update — edit the repo, never the copies.
+`/update-workflow` pulls this repo and re-runs the installer (it finds the repo via
+`~/.local/share/agentic-workflow/REPO`).
+
 ## Setup
 
 Bootstrap a new project:
 
 ```
-/user:start-product
+/start-product
 ```
 
 This creates project structure, copies commands and templates. Then available:
-- `/user:challenge-idea` — Phase 0
-- `/user:create-spec` — Phase 1
-- `/user:validate-and-build` — Phase 2
-- `/user:implement` — Phase 3
-- `/user:evolve-spec` — Phase E (add/modify use cases, features, requirements)
+- `/challenge-idea` — Phase 0
+- `/create-spec` — Phase 1
+- `/validate-and-build` — Phase 2
+- `/implement` — Phase 3
+- `/evolve-spec` — Phase E (add/modify use cases, features, requirements)
 
 ## Project Folder Structure
 
@@ -73,7 +85,7 @@ Claude does NOT proceed to next phase without explicit approval.
 - Store documents in `docs/` following folder structure above
 - Each use case = separate file in `docs/usecases/`
 - Each feature = separate file in `docs/features/`
-- Use templates from `~/.claude/templates/`, do not invent your own
+- Use templates from `~/.local/share/agentic-workflow/templates/`, do not invent your own
 - Invariants master list in `docs/invariants.md`, each use case references relevant ones
 - Write human-readable — no jargon without explanation
 - Collect open questions instead of making assumptions

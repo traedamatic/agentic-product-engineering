@@ -11,14 +11,14 @@ Idea → Challenge → Spec → Validate + Build → Implement
 
 4 review gates. Human approves at each before next phase starts.
 
-Bootstrap: `/user:start-product` creates project with full structure.
+Bootstrap: `/start-product` creates project with full structure.
 
 ---
 
 ## Phase 0: Challenge the Idea
 
 **Mode:** Dialog between human and Claude
-**Command:** `/user:challenge-idea`
+**Command:** `/challenge-idea`
 
 **Goal:** Question the idea, expose weaknesses, sharpen the core. PRD is created only AFTER the conversation.
 
@@ -50,7 +50,7 @@ Claude must NOT:
 ## Phase 1: Create Spec
 
 **Mode:** Claude works autonomously
-**Command:** `/user:create-spec`
+**Command:** `/create-spec`
 
 ### 1.1 Complete PRD
 - Carry over problem statement from Phase 0
@@ -81,7 +81,7 @@ Claude must NOT:
 ## Phase 2: Validate + Build
 
 **Mode:** Claude works autonomously (full run, no intermediate stop)
-**Command:** `/user:validate-and-build`
+**Command:** `/validate-and-build`
 
 ### 2.1 Analysis — Find Gaps
 
@@ -135,7 +135,7 @@ MVP scope → `docs/features/overview.md`
 ## Phase 3: Implement
 
 **Mode:** Claude works autonomously
-**Command:** `/user:implement`
+**Command:** `/implement`
 
 ### 3.1 Setup Project
 - Install dependencies from approved tech stack
@@ -174,7 +174,7 @@ Follow implementation order from `docs/features/overview.md`. Per feature:
 ## Phase E: Evolve Spec (post-launch)
 
 **Mode:** Dialog (understand change) + Autonomous (analysis + updates)
-**Command:** `/user:evolve-spec`
+**Command:** `/evolve-spec`
 
 **Prerequisite:** Project has completed at least Phase 2.
 
@@ -196,7 +196,7 @@ Follow implementation order from `docs/features/overview.md`. Per feature:
 - Code impact assessment (if implementation exists)
 
 ### E.3 Impact Report
-- Compile findings into structured report (use `~/.claude/templates/impact-report.md`)
+- Compile findings into structured report (use `~/.local/share/agentic-workflow/templates/impact-report.md`)
 - Classify impact level: LOW / MEDIUM / HIGH / BREAKING
 - Archive to `docs/impact-reports/[date]-[title].md`
 
@@ -214,7 +214,7 @@ Follow implementation order from `docs/features/overview.md`. Per feature:
 
 **REVIEW GATE 2:** Human reviews all changes, approves final spec.
 
-**Result:** Updated spec with full traceability. If implementation changes needed, run `/user:implement`.
+**Result:** Updated spec with full traceability. If implementation changes needed, run `/implement`.
 
 ---
 
@@ -261,9 +261,9 @@ project/
 
 | Command | Phase | Mode | Description |
 |---------|-------|------|-------------|
-| `/user:start-product` | — | Bootstrap | Create new project with full structure |
-| `/user:challenge-idea` | 0 | Dialog | Challenge and sharpen the idea |
-| `/user:create-spec` | 1 | Autonomous | Create PRD, actors, use cases, invariants |
-| `/user:validate-and-build` | 2 | Autonomous | Validate spec, code contracts, features |
-| `/user:implement` | 3 | Autonomous | Build all features (TDD) |
-| `/user:evolve-spec` | E | Dialog + Auto | Evolve existing spec with impact analysis |
+| `/start-product` | — | Bootstrap | Create new project with full structure |
+| `/challenge-idea` | 0 | Dialog | Challenge and sharpen the idea |
+| `/create-spec` | 1 | Autonomous | Create PRD, actors, use cases, invariants |
+| `/validate-and-build` | 2 | Autonomous | Validate spec, code contracts, features |
+| `/implement` | 3 | Autonomous | Build all features (TDD) |
+| `/evolve-spec` | E | Dialog + Auto | Evolve existing spec with impact analysis |
