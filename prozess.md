@@ -183,6 +183,8 @@ Follow implementation order from `docs/features/overview.md`. Per feature:
 ### E.1 Understand the Change (Dialog)
 - Determine mode: New UC / New Feature / Modify Existing
 - Challenge the change request (like Phase 0)
+- Persist the dialog in `docs/change-requests/[date]-[slug].md` (status, open questions, client answers); questions for the client are written as a ready-to-send message, status `waiting`, session may end
+- Resume later with `/evolve-spec resume [slug]` and the pasted answer
 - Produce Change Request Summary
 
 ### E.2 Impact Analysis (Autonomous)
@@ -232,6 +234,8 @@ project/
 │   ├── features/
 │   │   ├── overview.md
 │   │   └── feat-*.md
+│   ├── change-requests/
+│   │   └── [date]-[slug].md    # status, questions, client answers
 │   ├── impact-reports/
 │   │   └── [date]-[title].md
 │   └── specs/

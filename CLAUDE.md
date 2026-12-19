@@ -47,6 +47,7 @@ project/
 │   │   ├── feat-auth.md
 │   │   ├── feat-family-mgmt.md
 │   │   └── ...
+│   ├── change-requests/        # Request + dialog state across sessions (evolve-spec)
 │   ├── impact-reports/         # Archived impact reports from evolve-spec
 │   │   └── ...
 │   └── specs/                 # Technical specs (API, data model)
@@ -114,6 +115,7 @@ Claude does NOT proceed to next phase without explicit approval.
 | `docs/specs/db-schema.md` | 2 | DB schema + invariant enforcement mapping |
 | `src/` | 3 | Application code |
 | `tests/` | 3 | Unit, integration, e2e tests |
+| `docs/change-requests/` | E | Change requests with status, questions and client answers |
 | `docs/impact-reports/` | E | Archived impact analysis reports |
 
 ## Tech Stack & Standards

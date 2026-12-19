@@ -17,7 +17,40 @@ Optional (check if they exist):
 - `docs/specs/tech-stack.md` — approved tech stack
 - `src/` — implementation (if Phase 3 completed)
 
+## Change Request File (state across sessions)
+
+Answers from clients or stakeholders can take days or weeks. The dialog state therefore lives in a
+file, not in the session: `docs/change-requests/[YYYY-MM-DD]-[slug].md`, created from
+`~/.local/share/agentic-workflow/templates/change-request.md`. It is NOT part of the approved spec:
+writing it is allowed before Review Gate 1, and features never live there.
+
+Status lifecycle:
+
+| Status | Meaning |
+|--------|---------|
+| `discovery` | Step 1 dialog running |
+| `waiting` | Questions sent to the requester; session may end |
+| `ready` | Enough is known for Step 2 |
+| `gate-1` | Impact report written, waiting for approval (human or requester) |
+| `done` | Spec updated (Step 6-8 complete) |
+| `rejected` | Dropped; keep the file with the reason in Decisions |
+
+Every step that learns something writes it into the file: findings, open questions, decisions,
+and every message sent or received (exact text + date) in the Log.
+
 ## Flow
+
+### Step 0: New or Resume?
+
+- Arguments name an existing change request (slug, file path, or `resume <slug>`): read that file.
+  If `Analysed against` is older than `HEAD`, check `git log` / `git diff` since then for changes to
+  `docs/`, `contracts/` or `src/` that affect its findings, and update Findings + `Analysed against`.
+  Add any new answer the human pasted to the Log (dated), move answered questions to Decisions, then
+  continue with Step 1 (follow-up questions) or Step 2 (enough known), depending on what is still open.
+- Arguments contain a new request: create the change request file (status `discovery`, request word
+  for word, `Analysed against` = current short hash) and continue with Step 1.
+- No arguments: list `docs/change-requests/*.md` with status `discovery`, `waiting`, `ready` or
+  `gate-1` and ask which to continue, or what the new request is.
 
 ### Step 1: Understand the Change (DIALOG)
 
@@ -57,6 +90,13 @@ Rules for dialog:
 - Maximum 2-3 questions per message
 - When enough is understood, produce a Change Request Summary
 
+**Questions for someone outside the session** (client, school, stakeholder): when the human says a
+question must go to the requester, write it as a ready-to-send message in the requester's language
+(use the `mytone` skill if installed), without option lists unless the human wants them. Add the
+exact text to the Log as "Sent to …" once the human confirms it was sent (or says to log it), list
+the questions under Open questions, set status `waiting`, and STOP. Tell the human how to resume:
+`/evolve-spec resume [slug]` with the answer pasted in.
+
 ### Step 2: Produce Change Request Summary
 
 Before any analysis, write a clear summary:
@@ -81,7 +121,8 @@ Before any analysis, write a clear summary:
 [What the human wants to achieve]
 ```
 
-Present to human for confirmation before proceeding to analysis.
+Present to human for confirmation before proceeding to analysis. Once confirmed, put the summary
+into the change request file (replacing nothing, add it as a `## Summary` section) and set status `ready`.
 
 ### Step 3: Impact Analysis (AUTONOMOUS)
 
@@ -201,7 +242,9 @@ Classify impact level:
 - **HIGH** — 6+ documents change, significant restructuring
 - **BREAKING** — invariant contradictions, entity schema breaks, or orphaned artifacts
 
-Save to `docs/impact-reports/[YYYY-MM-DD]-[title].md`.
+Fill its `Change request:` line with the change request file path. Save to
+`docs/impact-reports/[YYYY-MM-DD]-[title].md`. In the change request file, set
+`Impact report:` to that path and status `gate-1`.
 
 ### Step 5: REVIEW GATE 1 (STOP)
 
@@ -216,7 +259,9 @@ STOP. Wait for approval. The human may:
 - Approve as-is
 - Modify the change request (return to Step 1)
 - Make decisions on conflicts
-- Reject the change entirely
+- Reject the change entirely (status `rejected`, reason in Decisions)
+- Park it because a decision needs the requester (Step 1 "Questions for someone outside the
+  session"; status stays `gate-1`, questions go to Open questions)
 
 ### Step 6: Execute Spec Updates (AUTONOMOUS)
 
@@ -240,7 +285,7 @@ For each modified document, append a changelog entry:
 
 | Date | Change | Source |
 |------|--------|--------|
-| [YYYY-MM-DD] | [What changed] | evolve-spec: [Change Request Title] |
+| [YYYY-MM-DD] | [What changed] | evolve-spec: [`docs/change-requests/[YYYY-MM-DD]-[slug].md`](../change-requests/[YYYY-MM-DD]-[slug].md) |
 ```
 
 Ensure all cross-references are updated:
@@ -271,12 +316,18 @@ Present to the human:
 4. If implementation exists: list of code changes needed
 5. Explicit question: **"Spec evolution complete. Approve updated spec?"**
 
+After approval: set the change request to status `done`, fill `Resulting features:`, and add a
+closing Log entry: `### [YYYY-MM-DD] Closed` with the updated documents and resulting features.
+
 If implementation changes are needed, suggest:
 **"Run `/implement` to apply code changes for the evolved spec."**
 
 ## Rules
 
-- NEVER update documents before the impact report is approved (Review Gate 1)
+- NEVER update documents before the impact report is approved (Review Gate 1) — the change request
+  file in `docs/change-requests/` is the only exception
+- Keep the change request file current before ending a session; the next session must be able to
+  continue from the file alone
 - NEVER silently resolve invariant conflicts — always surface them
 - NEVER remove a use case or feature without explicitly flagging it
 - NEVER change MVP scope without human approval

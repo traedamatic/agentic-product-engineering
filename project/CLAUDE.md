@@ -34,6 +34,7 @@ docs/
 ├── furps.md             # Non-functional requirements
 ├── usecases/            # overview.md + uc-*.md
 ├── features/            # overview.md + feat-*.md
+├── change-requests/     # Open/closed requests from /evolve-spec (dialog state, client answers)
 ├── impact-reports/      # Archived impact reports from /evolve-spec
 └── specs/               # Technical specs (tech-stack.md, db-schema.md, API, data model)
 contracts/schemas.ts     # Zod entity schemas (shared types)

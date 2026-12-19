@@ -21,6 +21,7 @@ Create the following folder structure in the current working directory (or speci
 ├── docs/
 │   ├── usecases/
 │   ├── features/
+│   ├── change-requests/
 │   ├── impact-reports/
 │   └── specs/
 ├── contracts/

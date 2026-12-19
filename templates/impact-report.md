@@ -1,5 +1,7 @@
 # Impact Report: [Change Request Title]
 
+Change request: `docs/change-requests/[YYYY-MM-DD]-[slug].md`
+
 ## Change Request Summary
 
 ### Type
